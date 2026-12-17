@@ -4,6 +4,8 @@ Un laboratorio per Mac che codifica i video in H.264 (AVC) e H.265 (HEVC), misur
 
 Comprimere un video vuol dire scegliere un codec, un encoder e un bitrate, e ogni scelta cambia qualità, dimensione del file e tempo di codifica. CodecLab mostra queste differenze con i numeri, sullo stesso video.
 
+[Documentazione online del codice](https://giuseppe-macario.github.io/CodecLab/)
+
 ## Cosa fa
 
 - **Analizza** il video originale: struttura dei fotogrammi I, P e B, SI e TI (ITU-T P.910) e bitrate di una codifica di prova.
