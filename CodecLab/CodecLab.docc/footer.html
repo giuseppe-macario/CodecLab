@@ -1,0 +1,31 @@
+<!--
+  Piè di pagina di tutte le pagine della documentazione.
+  Lo inserisce .github/scripts/rifinisci_docc.py: lo stile in <head>, il <footer> prima di </body>,
+  fuori da <div id="app">:
+  DocC non lo tocca e lo lascia sotto il suo piè di pagina (con il selettore Light / Dark / Auto).
+  Lo stile vale solo per #copyright, per non cambiare il resto della documentazione;
+  le variabili del tema di DocC (--color-…) seguono il tema chiaro o scuro.
+-->
+<style>
+  #copyright {
+    padding: 0 1rem 1.25rem;
+    text-align: center;
+    font-family: var(--typography-html-font, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-figure-gray-secondary, #6e6e73);
+    background: var(--color-fill, transparent);
+  }
+  #copyright a { color: var(--color-link, #0066cc); text-decoration: none; }
+  #copyright a:hover { text-decoration: underline; }
+  /* Finché JavaScript di DocC non ha costruito la pagina, <div id="app"> è vuoto e il piè di pagina
+     starebbe in cima, per poi scendere: Lighthouse lo conta come spostamento del layout (CLS).
+     Senza JavaScript (scripting: none) resta sempre visibile. */
+  @media (scripting: enabled) {
+    #app:empty ~ #copyright { display: none; }
+  }
+</style>
+<footer id="copyright">
+  © <a href="https://giuseppe-macario.github.io/">Giuseppe Macario</a> ·
+  <a href="https://github.com/giuseppe-macario/CodecLab/blob/main/LICENSE">MIT license</a>
+</footer>
